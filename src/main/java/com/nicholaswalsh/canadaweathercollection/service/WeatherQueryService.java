@@ -44,7 +44,7 @@ public class WeatherQueryService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         List<ObservationDto> observationDtos = new ArrayList<>();
-        int clampedLimit = Math.clamp(limit, 0, 500);
+        int clampedLimit = Math.clamp(limit, 1, 500);
         PageRequest pageRequest = PageRequest.of(0, clampedLimit);
         List<Observation> observations =
                 observationRepository.findByObsIdStationIDOrderByObsIdObsDateTimeDesc(stationID, pageRequest);

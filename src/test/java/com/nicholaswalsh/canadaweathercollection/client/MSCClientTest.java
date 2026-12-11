@@ -9,7 +9,7 @@ import java.time.temporal.ChronoUnit;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-@Disabled
+@Disabled("Calls the live MSC API, run manually")
 public class MSCClientTest {
 
     @Test

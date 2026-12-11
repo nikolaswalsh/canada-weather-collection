@@ -1,0 +1,44 @@
+name: CI and Build Test
+
+on:
+    push:
+        branches: [ "main" ]
+    pull_request:
+        branches: [ "main" ]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        services:
+          postgres:
+            image: postgres:16
+            env:
+              POSTGRES_DB: weather
+              POSTGRES_USER: postgres
+              POSTGRES_PASSWORD: changeme
+            ports:
+              - 5432:5432
+            options: >-
+              --health-cmd pg_isready
+              --health-interval 5s
+              --health-timeout 5s
+              --health-retries 10
+
+        steps:
+          - name: Checkout Repository
+            uses: actions/checkout@v4
+
+          - name: Set up JDK 21
+            uses: actions/setup-java@v4
+            with:
+                distribution: 'temurin'
+                java-version: '21'
+                cache: maven
+
+          - name: Run Mvn verify
+            env:
+                DB_URL: jdbc:postgresql://localhost:5432/weather
+                DB_USER: postgres
+                DB_PASSWORD: changeme
+            run: mvn -B verify
